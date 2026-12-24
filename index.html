@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>expressions — desktop tools & interfaces</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(88%,1120px);background:radial-gradient(ellipse at 76% 38%,#211734,transparent 45%),#0b0a10;color:#faf8ff;font:16px Arial,sans-serif;min-height:100vh}
+header,footer,summary,.links{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:25px 0;font:13px monospace;color:#bbb5cb}
+header{border-bottom:1px solid #ffffff20}
+svg{width:42px;color:#c2a3ff}
+a,button{color:inherit;text-decoration:none;background:none;border:none;font:inherit;cursor:pointer;padding:0}
+button:hover,a:hover,summary:hover{color:#c6a9ff}
+main{position:relative;display:flex;align-items:center;min-height:clamp(470px,62vh,740px)}
+canvas{position:absolute;width:54%;aspect-ratio:1;right:-5%;z-index:-1}
+small{font:12px monospace;text-transform:uppercase;letter-spacing:2px;color:#c0a3fb}
+h1{font-size:min(9.6vw,122px);letter-spacing:-.085em;margin:14px 0 24px;line-height:1;font-weight:600}
+span{color:#b394ff}
+p{color:#bdb8cc;line-height:1.6;max-width:410px;font-size:18px}
+.links{justify-content:flex-start;gap:25px;margin-top:32px;font-size:15px}
+.primary{background:#d1bbff;color:#181026;padding:15px 24px;border-radius:30px;font-weight:bold}
+.primary:hover{background:white;color:black}
+details{border-bottom:1px solid #ffffff20}
+section>small{display:block;padding-bottom:18px;border-bottom:1px solid #ffffff20}
+summary{cursor:pointer;padding:22px 0;font-size:23px;letter-spacing:-.6px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:#be9dff}
+details[open] summary:after{content:"−"}
+summary em{margin-left:auto;font:13px monospace;color:#aaa3ba}
+details p{max-width:630px;font-size:16px;margin:0 0 25px}
+@media(max-width:760px){main{flex-direction:column;align-items:start;padding-bottom:50px}canvas{position:relative;width:min(90%,360px);align-self:center;right:auto;margin:-10px 0}h1{font-size:16vw}summary{font-size:18px}summary em{font-size:11px}p{font-size:16px}header{padding:17px 0}}
+</style>
+<header><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M24 12C4-18-6 42 24 12S54 42 24 12Z"/></svg><button id="motion">Ⅱ Pause motion</button></header>
+<main>
+<canvas width="960" height="960" aria-hidden="true"></canvas>
+<div><small>Developer & UI designer</small>
+<h1>expressions<span>.</span></h1>
+<p>I design interfaces and build tools for customizing the Windows desktop.</p>
+<div class="links"><a class="primary" href="https://github.com/expressionsdecay">GitHub　↗</a><a href="https://github.com/expressionsdecay?tab=repositories">Repositories ↗</a></div></div>
+</main>
+<section><small>Featured project</small>
+<details><summary>Veyra<em>Rust / Slint</em></summary><p>My experiment with a Windows shell that lets you switch between tiled windows and an infinite desktop.</p></details>
+</section>
+<footer><a href="https://github.com/expressionsdecay">@expressionsdecay</a><span>✦</span></footer>
+<script>
+const c=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
+const {sin,cos,PI}=Math;
+function draw(){
+ c.clearRect(0,0,960,960);
+ c.globalCompositeOperation='lighter';
+ for(let j=0;j<105;j++){
+  let v=j*2*PI/105+t;
+  c.beginPath();
+  for(let i=0;i<=360;i++){
+   let u=i*PI/180,r=265+96*cos(3*u+v)+35*sin(2*u+t),
+   x=r*cos(2*u),y=r*sin(2*u)*.68+113*sin(3*u+v);
+   c.lineTo(480+.86*x+.5*y,480-.5*x+.86*y);
+  }
+  c.strokeStyle='hsla('+(256+26*sin(v))+',95%,74%,'+(.095+.085*cos(v-t))+')';
+  c.lineWidth=1.65;c.stroke();
+ }
+}
+function frame(now){
+ if(!playing)return;
+ if(now-last>32){t+=Math.min(60,now-last)*.00028;draw();last=now}
+ requestAnimationFrame(frame)
+}
+function sync(){btn.textContent=playing?'Ⅱ Pause motion':'▷ Play motion';if(playing)requestAnimationFrame(frame)}
+btn.onclick=()=>{playing=!playing;sync()};
+draw();sync();
+</script></html>
