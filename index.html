@@ -30,9 +30,14 @@ summary:after{content:"+";margin-left:auto;font:20px monospace}
 details[open] summary:after{content:"−"}
 small{font-weight:400;color:#bbb;margin-left:6px}
 details p{margin:0 18px 16px;line-height:1.55}
-output{position:fixed;bottom:12px;background:#222;border-radius:12px;padding:8px 15px}
-output:empty{display:none}
+
+
 @media(prefers-reduced-motion:reduce){i,h1:before,h1:after{animation:none}}
+
+#discord{position:relative}
+#discord span{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,5px);opacity:0;transition:.18s;pointer-events:none;background:#08080a;border:1px solid #ffffff38;border-radius:9px;padding:7px 12px;font:14px "Segoe UI",sans-serif;color:#fff;box-shadow:0 4px 14px #0006}
+#discord:hover span,#discord:focus span{opacity:1;transform:translate(-50%,0)}
+nav{gap:30px}
 </style>
 <div id="dust" aria-hidden="true"></div>
 <main>
@@ -42,21 +47,21 @@ output:empty{display:none}
 <p>developer　·　ui designer</p>
 <nav>
 <a href="https://github.com/expressionsdecay" title="GitHub · @expressionsdecay" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.4c-3.4.8-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.2-3.3 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .5.4.8 1.2.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg></a>
-<a href="https://github.com/expressionsdecay?tab=repositories" title="Repositories" aria-label="Repositories"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 7 1 12l5 5M18 7l5 5-5 5M15 3 9 21"/></svg></a>
-<button title="Copy profile link" aria-label="Copy profile link"><svg viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg></button>
+
+
+<button id="discord" aria-label="Discord username: expessions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M20.3 4.4A19 19 0 0 0 15.5 3l-.6 1.3a18 18 0 0 0-5.8 0L8.5 3a19 19 0 0 0-4.8 1.4C.9 8.6-.2 13 .3 17.4A19 19 0 0 0 6.2 21l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2.1a19 19 0 0 0 5.9-3.6c.5-4.4-.6-8.8-3.4-13ZM10 12.6a2 2.4 0 1 1-4 0 2 2.4 0 1 1 4 0Zm8 0a2 2.4 0 1 1-4 0 2 2.4 0 1 1 4 0Z"/></svg><span>expessions</span></button>
+<a href="https://steamcommunity.com/id/expressionsdecay/" target="_blank" rel="noopener noreferrer" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="white"/><g fill="#101013"><path d="M7 14l5-4 1-3 5 5-3 1-4 5z"/><circle cx="16" cy="8" r="4.5"/><circle cx="9" cy="16.5" r="3.6"/><path d="M0 11l10 4-1 3-9-4z"/></g><g stroke="white" fill="none"><circle cx="16" cy="8" r="2.8"/><path d="M8 14a2.65 2.65 0 1 1-1.5 3"/></g></svg></a>
 </nav>
 <details><summary><svg viewBox="0 0 48 24" fill="none" stroke="white" stroke-width="4"><path d="M24 12C4-18-6 42 24 12S54 42 24 12Z"/></svg>Veyra <small>Rust / Slint</small></summary><p>A Windows shell that switches between tiled windows and an infinite desktop.</p></details>
 </main>
-<output></output>
+
 <script>
 for(let j=0;j<74;j++){
  const dot=document.createElement('i'),r=Math.random;
  dot.style.cssText='left:'+r()*100+'%;opacity:'+r()*.65+';animation-duration:'+(9+r()*20)+'s;animation-delay:-'+r()*30+'s';
  document.querySelector('#dust').append(dot)
 }
-document.querySelector('button').onclick=async()=>{
- const url='https://expressionsdecay.github.io/',msg=document.querySelector('output');
- try{await navigator.clipboard.writeText(url);msg.textContent='Link copied';setTimeout(()=>msg.textContent='',1800)}
- catch{prompt('Copy profile link',url)}
-}
+const discord=document.querySelector('#discord');
+discord.onclick=()=>discord.focus();
+discord.onkeydown=e=>{if(e.key==='Escape')discord.blur()};
 </script></html>
