@@ -2,71 +2,61 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>expressions — desktop tools & interfaces</title>
+<title>expressions ✧</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(88%,1120px);background:radial-gradient(ellipse at 76% 38%,#211734,transparent 45%),#0b0a10;color:#faf8ff;font:16px Arial,sans-serif;min-height:100vh}
-header,footer,summary,.links{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header,footer{padding:25px 0;font:13px monospace;color:#bbb5cb}
-header{border-bottom:1px solid #ffffff20}
-svg{width:42px;color:#c2a3ff}
-a,button{color:inherit;text-decoration:none;background:none;border:none;font:inherit;cursor:pointer;padding:0}
-button:hover,a:hover,summary:hover{color:#c6a9ff}
-main{position:relative;display:flex;align-items:center;min-height:clamp(470px,62vh,740px)}
-canvas{position:absolute;width:54%;aspect-ratio:1;right:-5%;z-index:-1}
-small{font:12px monospace;text-transform:uppercase;letter-spacing:2px;color:#c0a3fb}
-h1{font-size:min(9.6vw,122px);letter-spacing:-.085em;margin:14px 0 24px;line-height:1;font-weight:600}
-span{color:#b394ff}
-p{color:#bdb8cc;line-height:1.6;max-width:410px;font-size:18px}
-.links{justify-content:flex-start;gap:25px;margin-top:32px;font-size:15px}
-.primary{background:#d1bbff;color:#181026;padding:15px 24px;border-radius:30px;font-weight:bold}
-.primary:hover{background:white;color:black}
-details{border-bottom:1px solid #ffffff20}
-section>small{display:block;padding-bottom:18px;border-bottom:1px solid #ffffff20}
-summary{cursor:pointer;padding:22px 0;font-size:23px;letter-spacing:-.6px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:36px 16px;background:#09090b;color:white;font:15px "Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:-30px;background:linear-gradient(#08080bc7,#08080bec),url("1547317018410352690.webp") center/cover,radial-gradient(ellipse,#888,#111);filter:blur(13px);z-index:-2}
+#dust{position:fixed;inset:0;overflow:hidden;z-index:-1}
+i{position:absolute;top:-10px;width:3px;height:3px;background:white;box-shadow:0 0 8px white;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,105vh)}}
+main{width:min(100%,510px);background:#101013b8;border:1px solid #ffffff36;border-radius:27px;box-shadow:0 35px 100px #0009,inset 0 0 40px #ffffff05;backdrop-filter:blur(20px);text-align:center;overflow:hidden}
+header{aspect-ratio:8/3;background:url("1547317018410352690.webp") center/cover,linear-gradient(135deg,#999,#222)}
+.avatar{width:108px;aspect-ratio:1;margin:-55px auto 0;border:5px solid #151517;border-radius:50%;background:white url("photo_2026-12-24_13-25-52.webp") 51% 9%/142% auto no-repeat;box-shadow:0 0 0 1px #ffffff55,0 5px 28px #0008}
+h1{font-size:36px;letter-spacing:-1.8px;margin:12px 0 5px;text-shadow:0 0 19px #ffffff65}
+h1:before,h1:after{content:"✧";display:inline-block;vertical-align:middle;font:18px Georgia;margin:0 14px;color:#eee;animation:pulse 3s ease-in-out infinite alternate}
+h1:after{animation-delay:-2s}
+@keyframes pulse{to{opacity:.3;transform:scale(.65)}}
+p{color:#cccbd1;margin:0 0 24px;letter-spacing:.4px;font-size:14px}
+nav{display:flex;justify-content:center;gap:24px;margin-bottom:25px}
+a,button,summary{color:inherit;cursor:pointer;text-decoration:none;transition:.2s}
+button{background:none;border:none;padding:0}
+svg{width:25px;height:25px;display:block;filter:drop-shadow(0 0 6px #fff4)}
+a:hover,button:hover{transform:translateY(-3px);filter:drop-shadow(0 0 7px #fff9)}
+details{margin:0 6% 6%;text-align:left;border-radius:16px;background:#ffffff09;border:1px solid #ffffff1c}
+summary{display:flex;align-items:center;gap:14px;padding:14px 18px;font-weight:600}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:#be9dff}
+summary:after{content:"+";margin-left:auto;font:20px monospace}
 details[open] summary:after{content:"−"}
-summary em{margin-left:auto;font:13px monospace;color:#aaa3ba}
-details p{max-width:630px;font-size:16px;margin:0 0 25px}
-@media(max-width:760px){main{flex-direction:column;align-items:start;padding-bottom:50px}canvas{position:relative;width:min(90%,360px);align-self:center;right:auto;margin:-10px 0}h1{font-size:16vw}summary{font-size:18px}summary em{font-size:11px}p{font-size:16px}header{padding:17px 0}}
+small{font-weight:400;color:#bbb;margin-left:6px}
+details p{margin:0 18px 16px;line-height:1.55}
+output{position:fixed;bottom:12px;background:#222;border-radius:12px;padding:8px 15px}
+output:empty{display:none}
+@media(prefers-reduced-motion:reduce){i,h1:before,h1:after{animation:none}}
 </style>
-<header><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M24 12C4-18-6 42 24 12S54 42 24 12Z"/></svg><button id="motion">Ⅱ Pause motion</button></header>
+<div id="dust" aria-hidden="true"></div>
 <main>
-<canvas width="960" height="960" aria-hidden="true"></canvas>
-<div><small>Developer & UI designer</small>
-<h1>expressions<span>.</span></h1>
-<p>I design interfaces and build tools for customizing the Windows desktop.</p>
-<div class="links"><a class="primary" href="https://github.com/expressionsdecay">GitHub　↗</a><a href="https://github.com/expressionsdecay?tab=repositories">Repositories ↗</a></div></div>
+<header></header>
+<div class="avatar" role="img" aria-label="expressions avatar"></div>
+<h1>expressions</h1>
+<p>developer　·　ui designer</p>
+<nav>
+<a href="https://github.com/expressionsdecay" title="GitHub · @expressionsdecay" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.4c-3.4.8-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.2-3.3 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .5.4.8 1.2.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg></a>
+<a href="https://github.com/expressionsdecay?tab=repositories" title="Repositories" aria-label="Repositories"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 7 1 12l5 5M18 7l5 5-5 5M15 3 9 21"/></svg></a>
+<button title="Copy profile link" aria-label="Copy profile link"><svg viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg></button>
+</nav>
+<details><summary><svg viewBox="0 0 48 24" fill="none" stroke="white" stroke-width="4"><path d="M24 12C4-18-6 42 24 12S54 42 24 12Z"/></svg>Veyra <small>Rust / Slint</small></summary><p>A Windows shell that switches between tiled windows and an infinite desktop.</p></details>
 </main>
-<section><small>Featured project</small>
-<details><summary>Veyra<em>Rust / Slint</em></summary><p>My experiment with a Windows shell that lets you switch between tiled windows and an infinite desktop.</p></details>
-</section>
-<footer><a href="https://github.com/expressionsdecay">@expressionsdecay</a><span>✦</span></footer>
+<output></output>
 <script>
-const c=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button');
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
-const {sin,cos,PI}=Math;
-function draw(){
- c.clearRect(0,0,960,960);
- c.globalCompositeOperation='lighter';
- for(let j=0;j<105;j++){
-  let v=j*2*PI/105+t;
-  c.beginPath();
-  for(let i=0;i<=360;i++){
-   let u=i*PI/180,r=265+96*cos(3*u+v)+35*sin(2*u+t),
-   x=r*cos(2*u),y=r*sin(2*u)*.68+113*sin(3*u+v);
-   c.lineTo(480+.86*x+.5*y,480-.5*x+.86*y);
-  }
-  c.strokeStyle='hsla('+(256+26*sin(v))+',95%,74%,'+(.095+.085*cos(v-t))+')';
-  c.lineWidth=1.65;c.stroke();
- }
+for(let j=0;j<74;j++){
+ const dot=document.createElement('i'),r=Math.random;
+ dot.style.cssText='left:'+r()*100+'%;opacity:'+r()*.65+';animation-duration:'+(9+r()*20)+'s;animation-delay:-'+r()*30+'s';
+ document.querySelector('#dust').append(dot)
 }
-function frame(now){
- if(!playing)return;
- if(now-last>32){t+=Math.min(60,now-last)*.00028;draw();last=now}
- requestAnimationFrame(frame)
+document.querySelector('button').onclick=async()=>{
+ const url='https://expressionsdecay.github.io/',msg=document.querySelector('output');
+ try{await navigator.clipboard.writeText(url);msg.textContent='Link copied';setTimeout(()=>msg.textContent='',1800)}
+ catch{prompt('Copy profile link',url)}
 }
-function sync(){btn.textContent=playing?'Ⅱ Pause motion':'▷ Play motion';if(playing)requestAnimationFrame(frame)}
-btn.onclick=()=>{playing=!playing;sync()};
-draw();sync();
 </script></html>
